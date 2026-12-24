@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Family Live Christmas Party 2026</title>
+  <style>
+    :root {
+      --green: #14532d;
+      --red: #991b1b;
+      --gold: #b45309;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
+    .container { max-width: 900px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, var(--green), #166534);
+      color: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    header h1 { margin: 0 0 8px; font-size: 1.4rem; }
+    header p { margin: 4px 0; font-size: 0.9rem; opacity: 0.95; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .stat small { color: var(--muted); display: block; font-size: 0.8rem; }
+    .stat strong { font-size: 1.25rem; color: var(--green); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+    .card h2 { margin: 0 0 12px; font-size: 1.1rem; color: var(--green); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+    th { background: #f1f5f9; font-weight: 600; }
+    .badge { padding: 3px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+    .Paid { background: #dcfce7; color: #166534; }
+    .Pending { background: #fee2e2; color: #991b1b; }
+    .Partial { background: #fef3c7; color: #92400e; }
+    .Cover { background: #e0f2fe; color: #075985; }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 10px; }
+    input, select, button, textarea {
+      padding: 10px; border-radius: 8px; border: 1px solid var(--border); font-size: 0.9rem; width: 100%;
+    }
+    button { background: var(--green); color: #fff; border: none; font-weight: 600; cursor: pointer; }
+    button:hover { opacity: 0.92; }
+    button.secondary { background: #334155; }
+    button.danger { background: var(--red); }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .actions button { width: auto; flex: 1; min-width: 150px; }
+    textarea { min-height: 180px; margin-top: 10px; font-family: monospace; }
+    .table-wrap { overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1 id="evName">Family Live Christmas Party 2026</h1>
+      <p id="evVenue">📍 Neal's Compound, Dixville, Montserrado County, Liberia</p>
+      <p id="evDateTime">📅 December 26, 2026 | ⏰ To be shortlisted</p>
+      <p id="evMomo">📲 Mobile Money: 0772747012</p>
+    </header>
+
+    <div class="grid">
+      <div class="stat"><small>Total Pledged</small><strong id="statPledged">$0.00</strong></div>
+      <div class="stat"><small>Total Collected</small><strong id="statCollected">$0.00</strong></div>
+      <div class="stat"><small>Total Spent</small><strong id="statSpent">$0.00</strong></div>
+      <div class="stat"><small>Remaining Balance</small><strong id="statBalance">$0.00</strong></div>
+    </div>
+
+    <div class="card">
+      <h2>Family Contributions</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Pledged (USD)</th>
+              <th>Paid (USD)</th>
+              <th>Method</th>
+              <th>Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="contribBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Record / Update Contribution</h2>
+      <div class="form-row">
+        <input id="cName" placeholder="Member Name (or select existing below)" list="memberList" />
+        <datalist id="memberList"></datalist>
+        <input id="cPledged" type="number" step="0.01" min="0" placeholder="Pledged (USD)" />
+        <input id="cPaid" type="number" step="0.01" min="0" placeholder="Amount Paid Now (USD)" />
+        <select id="cMethod">
+          <option value="Orange Money">Orange Money</option>
+          <option value="MoMo">MoMo</option>
+          <option value="Cash">Cash</option>
+          <option value="Bank">Bank</option>
+          <option value="Recorded">Recorded</option>
+        </select>
+      </div>
+      <button onclick="saveContribution()">Save Payment</button>
+    </div>
+
+    <div class="card">
+      <h2>Party Expenses</h2>
+      <div class="form-row">
+        <input id="eItem" placeholder="Expense Item (e.g., Catering, Fuel)" />
+        <select id="eCat">
+          <option value="Food & Drinks">Food & Drinks</option>
+          <option value="Setup">Setup</option>
+          <option value="Live Stream">Live Stream</option>
+          <option value="Transport">Transport</option>
+        </select>
+        <input id="eCost" type="number" step="0.01" min="0.01" placeholder="Cost (USD)" />
+      </div>
+      <button onclick="addExpense()">Add Expense</button>
+      <div class="table-wrap" style="margin-top: 12px;">
+        <table>
+          <thead>
+            <tr><th>Item</th><th>Category</th><th>Cost (USD)</th><th>Date</th></tr>
+          </thead>
+          <tbody id="expenseBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Event Time & Export</h2>
+      <div class="form-row">
+        <input id="newTime" placeholder="Update Event Time (e.g., 2:00 PM)" />
+        <button class="secondary" onclick="updateTime()">Update Time</button>
+      </div>
+      <div class="actions">
+        <button onclick="generateWhatsApp()">Generate WhatsApp Summary</button>
+        <button class="secondary" onclick="downloadCSV()">Download CSV</button>
+        <button class="danger" onclick="resetDefaults()">Reset to Initial Records</button>
+      </div>
+      <textarea id="waBox" readonly placeholder="WhatsApp summary will appear here..."></textarea>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "xmas_party_2026_v1";
+    const DEFAULT_STATE = {
+      event_name: "Family Live Christmas Party 2026",
+      location: "Neal's Compound, Dixville, Montserrado County, Liberia",
+      event_date: "December 26, 2026",
+      event_time: "To be shortlisted",
+      momo_number: "0772747012",
+      currency: "USD",
+      contributions: [
+        { name: "Lincoln Brown", pledged: 150.0, paid: 150.0, method: "Recorded", date: "2026-12-24", status: "Paid" },
+        { name: "Greden Neal", pledged: 50.0, paid: 50.0, method: "Recorded", date: "2026-12-24", status: "Paid" },
+        { name: "Rhoda Kamara", pledged: 10.0, paid: 10.0, method: "Recorded", date: "2026-12-24", status: "Paid" },
+        { name: "J.C. Hayes", pledged: 100.0, paid: 100.0, method: "Recorded", date: "2026-12-24", status: "Paid" },
+        { name: "Trokon Wayne", pledged: 100.0, paid: 100.0, method: "Recorded", date: "2026-12-24", status: "Paid" },
+        { name: "Uconjay Wayne", pledged: 0.0, paid: 0.0, method: "—", date: "—", status: "Pending" },
+        { name: "Papoo Wayne", pledged: 0.0, paid: 0.0, method: "—", date: "—", status: "Pending" },
+        { name: "Frances", pledged: 10.0, paid: 10.0, method: "Recorded", date: "2026-12-24", status: "Paid" },
+        { name: "Mame Wayne", pledged: 0.0, paid: 0.0, method: "—", date: "—", status: "Pending" },
+        { name: "Love Hayes", pledged: 0.0, paid: 0.0, method: "—", date: "—", status: "Pending" },
+        { name: "Children", pledged: 0.0, paid: 0.0, method: "—", date: "—", status: "Cover Up" },
+        { name: "Ruth Jimmy", pledged: 0.0, paid: 0.0, method: "—", date: "—", status: "Pending" }
+      ],
+      expenses: []
+    };
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || structuredClone(DEFAULT_STATE);
+
+    function persist() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      render();
+    }
+
+    function computeStatus(pledged, paid, currentStatus = "Pending") {
+      if (currentStatus === "Cover Up" && paid === 0) return "Cover Up";
+      if (pledged > 0 && paid >= pledged) return "Paid";
+      if (paid > 0) return pledged === 0 ? "Paid" : "Partial";
+      return "Pending";
+    }
+
+    function today() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function render() {
+      document.getElementById("evDateTime").textContent = `📅 ${state.event_date} | ⏰ ${state.event_time}`;
+      const tbody = document.getElementById("contribBody");
+      const list = document.getElementById("memberList");
+      tbody.innerHTML = "";
+      list.innerHTML = "";
+
+      let totalPledged = 0, totalCollected = 0;
+      state.contributions.forEach(c => {
+        totalPledged += c.pledged;
+        totalCollected += c.paid;
+        const badgeClass = c.status.split(" ")[0];
+        tbody.innerHTML += `
+          <tr>
+            <td>${c.name}</td>
+            <td>$${c.pledged.toFixed(2)}</td>
+            <td>$${c.paid.toFixed(2)}</td>
+            <td>${c.method}</td>
+            <td>${c.date}</td>
+            <td><span class="badge ${badgeClass}">${c.status}</span></td>
+          </tr>`;
+        list.innerHTML += `<option value="${c.name}">`;
+      });
+
+      const expBody = document.getElementById("expenseBody");
+      expBody.innerHTML = "";
+      let totalSpent = 0;
+      state.expenses.forEach(e => {
+        totalSpent += e.cost;
+        expBody.innerHTML += `<tr><td>${e.item}</td><td>${e.category}</td><td>$${e.cost.toFixed(2)}</td><td>${e.date}</td></tr>`;
+      });
+
+      document.getElementById("statPledged").textContent = `$${totalPledged.toFixed(2)}`;
+      document.getElementById("statCollected").textContent = `$${totalCollected.toFixed(2)}`;
+      document.getElementById("statSpent").textContent = `$${totalSpent.toFixed(2)}`;
+      document.getElementById("statBalance").textContent = `$${(totalCollected - totalSpent).toFixed(2)}`;
+    }
+
+    function saveContribution() {
+      const name = document.getElementById("cName").value.trim();
+      const pledgedInput = parseFloat(document.getElementById("cPledged").value);
+      const paidInput = parseFloat(document.getElementById("cPaid").value) || 0;
+      const method = document.getElementById("cMethod").value;
+      if (!name) return alert("Enter a member name.");
+
+      const existing = state.contributions.find(c => c.name.toLowerCase() === name.toLowerCase());
+      if (existing) {
+        if (!isNaN(pledgedInput)) existing.pledged = pledgedInput;
+        existing.paid += paidInput;
+        if (existing.pledged === 0 && existing.paid > 0) existing.pledged = existing.paid;
+        if (paidInput > 0) {
+          existing.method = method;
+          existing.date = today();
+        }
+        existing.status = computeStatus(existing.pledged, existing.paid, existing.status);
+      } else {
+        const pledged = isNaN(pledgedInput) ? paidInput : pledgedInput;
+        state.contributions.push({
+          name,
+          pledged,
+          paid: paidInput,
+          method: paidInput > 0 ? method : "—",
+          date: paidInput > 0 ? today() : "—",
+          status: computeStatus(pledged, paidInput)
+        });
+      }
+      document.getElementById("cName").value = "";
+      document.getElementById("cPledged").value = "";
+      document.getElementById("cPaid").value = "";
+      persist();
+    }
+
+    function addExpense() {
+      const item = document.getElementById("eItem").value.trim();
+      const category = document.getElementById("eCat").value;
+      const cost = parseFloat(document.getElementById("eCost").value);
+      if (!item || isNaN(cost) || cost <= 0) return alert("Enter valid expense item and cost.");
+      state.expenses.push({ item, category, cost, date: today() });
+      document.getElementById("eItem").value = "";
+      document.getElementById("eCost").value = "";
+      persist();
+    }
+
+    function updateTime() {
+      const t = document.getElementById("newTime").value.trim();
+      if (!t) return;
+      state.event_time = t;
+      document.getElementById("newTime").value = "";
+      persist();
+    }
+
+    function generateWhatsApp() {
+      const collected = state.contributions.reduce((s, c) => s + c.paid, 0);
+      const spent = state.expenses.reduce((s, e) => s + e.cost, 0);
+      const lines = [
+        `🎄🌺 *${state.event_name}* 🌺🎄`,
+        `📍 *Venue:* ${state.location}`,
+        `📅 *Date:* ${state.event_date}`,
+        `⏰ *Time:* ${state.event_time}`,
+        `📲 *Mobile Money:* ${state.momo_number}`,
+        "",
+        "*FAMILY CONTRIBUTIONS:*"
+      ];
+      state.contributions.forEach(c => {
+        if (c.status === "Paid") lines.push(`✅ ${c.name}: USD ${c.paid.toFixed(2)} (Paid)`);
+        else if (c.status === "Cover Up") lines.push(`👶 ${c.name}: Cover Up`);
+        else if (c.status === "Partial") lines.push(`⏳ ${c.name}: USD ${c.paid.toFixed(2)} / ${c.pledged.toFixed(2)} (Partial)`);
+        else lines.push(`❌ ${c.name}: NA (Pending)`);
+      });
+      lines.push(
+        "",
+        "*SUMMARY:*",
+        `💰 Total Collected: USD ${collected.toFixed(2)}`,
+        `🧾 Total Spent: USD ${spent.toFixed(2)}`,
+        `💵 Cash on Hand: USD ${(collected - spent).toFixed(2)}`
+      );
+      const box = document.getElementById("waBox");
+      box.value = lines.join("
+");
+      box.select();
+      navigator.clipboard?.writeText(box.value);
+    }
+
+    function downloadCSV() {
+      const rows = [["Name", "Pledged_USD", "Paid_USD", "Method", "Date_Paid", "Status"]];
+      state.contributions.forEach(c => rows.push([c.name, c.pledged.toFixed(2), c.paid.toFixed(2), c.method, c.date, c.status]));
+      const csv = rows.map(r => r.map(v => `"${String(v).replaceAll('"', '""')}"`).join(",")).join("
+");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+      a.download = "family_xmas_party_2026_records.csv";
+      a.click();
+    }
+
+    function resetDefaults() {
+      if (!confirm("Reset all records back to initial defaults?")) return;
+      state = structuredClone(DEFAULT_STATE);
+      persist();
+    }
+
+    render();
+  </script>
+</body>
+</html>
